@@ -6,6 +6,9 @@ Resolve a layered setting and report where an invalid override came from. This B
 
 Treating zero as an absent setting silently restores older values. Carry a presence flag and the identity of the winning layer. [Python, configuration defaults and overrides](https://docs.python.org/3/library/configparser.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-fantail](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-fantail.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-fantail)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-fantail** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-fantail-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/fantail#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-fantail-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-fantail-starter-0.1.0.zip)
