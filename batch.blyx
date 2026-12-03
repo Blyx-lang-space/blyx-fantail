@@ -1,0 +1,50 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use fantail;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn fantail_batch_header() -> str { "values\tpresent\tfallback\tminimum\tmaximum" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn fantail_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 5 { return [-1]; }
+    let raw_values = text_trim(args_at(fields, 0));
+    let values = batch_numbers(raw_values);
+    if len(values) == 0 && raw_values != "[]" { return [1]; }
+    let raw_present = text_trim(args_at(fields, 1));
+    let present = batch_numbers(raw_present);
+    if len(present) == 0 && raw_present != "[]" { return [2]; }
+    let raw_fallback = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_fallback) { return [3]; }
+    let fallback = text_number(raw_fallback);
+    let raw_minimum = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_minimum) { return [4]; }
+    let minimum = text_number(raw_minimum);
+    let raw_maximum = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_maximum) { return [5]; }
+    let maximum = text_number(raw_maximum);
+    let result = fantail_setting(values, present, fallback, minimum, maximum);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

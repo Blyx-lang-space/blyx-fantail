@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(fantail_batch_header());
+    println!(fantail_batch_record("2,15,0\t1,1,0\t5.0\t0.0\t10.0"));
+    println!(fantail_batch_record("3,0\t1,1\t5.0\t0.0\t10.0"));
+}
